@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Dashboard from '../Dashboard/index';
 import { useAveragePredictions } from './APC';
+import { FiBarChart2, FiStar, FiArrowRight } from 'react-icons/fi';
 
 const ProductCard = ({ ImageURL, Title, CurrentPrice, stars, URL }) => {
   const [loading, setLoading] = useState(false);
@@ -9,26 +9,23 @@ const ProductCard = ({ ImageURL, Title, CurrentPrice, stars, URL }) => {
   const navigate = useNavigate();
 
   const renderStars = () => {
-    const starArray = Array.from({ length: stars }, (_, index) => index + 1);
-
-    return starArray.map((star) => (
-      <svg
-        key={star}
-        className="w-4 h-4 text-yellow-300 me-1 ml-0.5"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-        fill="currentColor"
-        viewBox="0 0 22 20"
-      >
-        <path d="M20.924 7.625a1.523 1.523 0 0 0-1.238-1.044l-5.051-.734-2.259-4.577a1.534 1.534 0 0 0-2.752 0L7.365 5.847l-5.051.734A1.535 1.535 0 0 0 1.463 9.2l3.656 3.563-.863 5.031a1.532 1.532 0 0 0 2.226 1.616L11 17.033l4.518 2.375a1.534 1.534 0 0 0 2.226-1.617l-.863-5.03L20.537 9.2a1.523 1.523 0 0 0 .387-1.575Z" />
-      </svg>
-    ));
+    return (
+      <div className="flex items-center gap-1 mb-2">
+        {Array.from({ length: 5 }, (_, i) => (
+          <FiStar
+            key={i}
+            className={`w-4 h-4 ${i < stars ? 'text-yellow-400 fill-yellow-400' : 'text-white/20'}`}
+          />
+        ))}
+        <span className="text-xs font-bold text-white/40 ml-2 tracking-widest">{stars}.0</span>
+      </div>
+    );
   };
 
   const handleAnalyzeClick = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:8000/scrape-reviews', {
+      const response = await fetch('/scrape-reviews', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -41,25 +38,34 @@ const ProductCard = ({ ImageURL, Title, CurrentPrice, stars, URL }) => {
       }
 
       const data = await response.json();
-      console.log('DATA IN HANDLE ANALYSE CLICK: ' + data.reviews.reviews);
-
+      
       const analyzeResponse = await fetch(
-        'http://localhost:8000/analyze-reviews',
+        '/analyze-reviews',
         {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
           },
-          body: JSON.stringify({ reviews: data.reviews.reviews }),
+          body: JSON.stringify({ 
+            reviews: data.reviews.reviews,
+            productDetails: {
+              title: Title,
+              url: URL,
+              imageUrl: ImageURL,
+              price: CurrentPrice,
+              rating: stars,
+              platform: URL.includes('daraz') ? 'Daraz' : URL.includes('amazon') ? 'Amazon' : 'Other'
+            }
+          }),
         }
       );
+
 
       if (!analyzeResponse.ok) {
         throw new Error(`HTTP error! Status: ${analyzeResponse.status}`);
       }
 
       const analyzeData = await analyzeResponse.json();
-      console.log('Analysis results:', analyzeData);
       setAveragePredictions(analyzeData.averagePredictions);
       navigate('/dashboard');
     } catch (error) {
@@ -70,41 +76,60 @@ const ProductCard = ({ ImageURL, Title, CurrentPrice, stars, URL }) => {
   };
 
   return (
-    <div>
-      <div className="transition-transform duration-300 ease-in-out transform hover:scale-105">
-        <div className="max-w-screen bg-white shadow-md rounded-md overflow-hidden flex mx-auto hover:border-blue-500 hover:shadow-lg">
-          <div className="flex-shrink-0">
-            <img
-              className="h-32 w-32 object-cover"
-              src={ImageURL}
-              alt="Product Image"
-            />
-          </div>
+    <div className="group relative">
+      <div className="absolute -inset-0.5 bg-gradient-to-r from-sky-500/20 to-cyan-500/20 rounded-[2rem] blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+      <div className="relative glass glass-hover rounded-[2rem] overflow-hidden flex flex-col md:flex-row items-center p-6 border-white/5 shadow-2xl">
+        {/* Product Image */}
+        <div className="w-full md:w-48 h-48 md:h-40 flex-shrink-0 rounded-[1.5rem] overflow-hidden bg-black/40 mb-6 md:mb-0">
+          <img
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            src={ImageURL}
+            alt={Title}
+          />
+        </div>
 
-          <div className="p-4 flex-grow">
-            <h2 className="text-xl font-bold mb-2 text-gray-800">{Title}</h2>
-            <p className="text-gray-500 mb-4">{`${CurrentPrice}`}</p>
-          </div>
-          <div className="flex-shrink-0 flex items-center justify-center p-4">
-            {renderStars()}
-
-            <button
-              onClick={handleAnalyzeClick}
-              className={`bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 ${
-                loading ? 'cursor-not-allowed opacity-50' : ''
-              }`}
-              disabled={loading}
-            >
-              {loading ? 'Analyzing...' : 'Analyze'}
-            </button>
+        {/* Content */}
+        <div className="flex-grow px-0 md:px-8 text-center md:text-left w-full">
+          <div className="mb-4">
+             {renderStars()}
+             <h2 className="text-xl md:text-2xl font-bold text-white font-outfit line-clamp-2 leading-tight mb-2 group-hover:text-sky-400 transition-colors">
+               {Title}
+             </h2>
+             <div className="inline-flex items-center gap-2 text-sm font-semibold text-sky-400 bg-sky-500/10 px-3 py-1 rounded-full border border-sky-500/20">
+               {CurrentPrice}
+             </div>
           </div>
         </div>
+
+        {/* Actions */}
+        <div className="flex-shrink-0 w-full md:w-auto mt-6 md:mt-0">
+          <button
+            onClick={handleAnalyzeClick}
+            disabled={loading}
+            className={`w-full md:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold transition-all active:scale-95 ${
+              loading 
+                ? 'bg-white/5 text-white/40 cursor-not-allowed' 
+                : 'bg-sky-500 hover:bg-sky-400 text-white shadow-lg shadow-sky-500/25'
+            }`}
+          >
+            {loading ? (
+              <>
+                <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
+                <span>Analyzing...</span>
+              </>
+            ) : (
+              <>
+                <FiBarChart2 className="text-xl" />
+                <span>Run AI Analysis</span>
+                <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+              </>
+            )}
+          </button>
+        </div>
       </div>
-      {/*averagePredictions && (
-        <Dashboard averagePredictions={averagePredictions} />
-      )*/}
     </div>
   );
 };
 
 export default ProductCard;
+

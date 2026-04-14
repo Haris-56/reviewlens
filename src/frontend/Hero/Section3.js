@@ -1,106 +1,79 @@
 import React from 'react';
-import card1 from '../Resources/1.jpg';
-import card2 from '../Resources/2.jpg';
-import card3 from '../Resources/3.jpg';
-import card4 from '../Resources/4.jpg';
-import card5 from '../Resources/5.jpg';
+import { FiSearch, FiCpu, FiTrendingUp, FiMessageSquare, FiLayers, FiBox } from 'react-icons/fi';
 
-// Dummy data for card images and text
-const cards = [
-  { title: 'Emotion Insight', imageUrl: card1 },
-  { title: 'Sentiment Explore', imageUrl: card2 },
-  { title: 'Text Vibes', imageUrl: card3 },
-  { title: 'Feeling Flow', imageUrl: card4 },
-  { title: 'Word Moods', imageUrl: card5 },
-  // ... add more cards as needed
+const features = [
+  {
+    title: 'Multi-Platform Search',
+    description: 'Search across Amazon, Daraz, Shopify and more platforms simultaneously',
+    icon: <FiSearch />,
+  },
+  {
+    title: 'AI-Powered Analysis',
+    description: 'Advanced sentiment analysis to understand real customer opinions',
+    icon: <FiCpu />,
+  },
+  {
+    title: 'Price Tracking',
+    description: 'Monitor price changes and get alerts for the best deals',
+    icon: <FiTrendingUp />,
+  },
+  {
+    title: 'Smart Chatbot',
+    description: 'Ask questions in natural language and get instant product recommendations',
+    icon: <FiMessageSquare />,
+  },
+  {
+    title: 'Review Aggregation',
+    description: 'All reviews from multiple sources analyzed in one place',
+    icon: <FiLayers />,
+  },
+  {
+    title: 'Smart Recommendations',
+    description: 'Personalized product suggestions based on your preferences',
+    icon: <FiBox />,
+  },
 ];
 
-const Card = ({ title, imageUrl }) => (
-  <div
-    className="group relative shadow-lg overflow-hidden rounded-lg m-4 transition duration-500 ease-in-out"
-    style={{
-      width: '405px',
-      height: '220px',
-      flexShrink: 0,
-      borderRadius: '29px',
-      backgroundColor: '#000', // Ensuring background doesn't show through
-    }}
-  >
-    <img
-      src={imageUrl}
-      alt={title}
-      className="w-full h-full object-cover group-hover:opacity-30" // Dimming more
-    />
-    <div className="absolute bottom-0 left-0 w-full p-2 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-in-out transform group-hover:-translate-y-5">
-      <span className="text-white text-2xl md:text-3xl font-bold block">
-        {title}
-      </span>
-    </div>
-  </div>
-);
-
-const Page = () => {
+const FeaturesSection = () => {
   return (
-    <section id="section3">
-      <div className="relative bg-gray-100 min-h-screen p-10 flex flex-col items-center justify-center mt-0 overflow-hidden">
-        {/*Blue Decorative Circle*/ }
-        <div className="absolute right-12 top-4 transform -translate-y-1/2 translate-x-1/2 w-64 h-64 bg-blue-500 rounded-full overflow-hidden">
-          <div className="absolute left-0 right-0 bottom-0 h-64 bg-blue-500"></div>
+    <section id="features" className="py-32 bg-secondary/30 relative overflow-hidden">
+      <div className="container px-6 mx-auto relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-4xl md:text-6xl font-bold font-outfit mb-6">
+            Powerful <span className="text-sky-400">Features</span>
+          </h2>
+          <p className="max-w-2xl mx-auto text-text-secondary text-lg">
+            Everything you need to make informed shopping decisions, powered by artificial intelligence.
+          </p>
         </div>
 
-        <div className="absolute right-32 top-28 transform -translate-y-1/2 translate-x-1/2 w-36 h-36 bg-blue-500 rounded-full overflow-hidden">
-          <div className="absolute left-0 right-0 bottom-0 h-64 bg-black"></div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {features.map((feature, idx) => (
+            <div 
+              key={idx} 
+              className="p-10 rounded-[2.5rem] glass glass-hover group"
+            >
+              <div className="w-14 h-14 bg-sky-500/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-sky-500/20 transition-colors">
+                <span className="text-3xl text-sky-400">
+                  {feature.icon}
+                </span>
+              </div>
+              <h3 className="text-2xl font-bold font-outfit mb-4 text-white">
+                {feature.title}
+              </h3>
+              <p className="text-text-secondary leading-relaxed">
+                {feature.description}
+              </p>
+            </div>
+          ))}
         </div>
-
-        {/* Black bars background */}
-        <div className="absolute left-8 top-1 transform -translate-y-1/4 flex items-center space-x-2">
-          <div className="w-2 h-40 bg-blue-600"></div>
-          <div className="w-2 h-32 bg-black"></div>
-          <div className="w-2 h-24 bg-blue-600"></div>
-        </div>
-        <h1 className="text-5xl font-bold text-black mb-8 z-10">
-          Explore the ShopSentix
-        </h1>
-        <div
-          className="h-1 bg-sky-500"
-          style={{ width: '18rem', marginTop: '-1rem' }}
-        ></div>
-        <p className="text-lg mt-24 mb-0 z-10">
-          Dive into the heart of words, where sentiments come to life.
-        </p>
-
-        {/* Background line */}
-        <div
-          className="absolute w-full bg-gray-600"
-          style={{
-            width: '1440px',
-            height: '256px',
-            background: '#404040',
-            zIndex: 0,
-            top: 'calc(50% + 1px)', // Adjust this value to move the line up or down
-          }}
-        ></div>
-
-        {/* First row of cards */}
-        <div Style="margin-top:100px">
-          <div className="flex justify-center z-10">
-            {cards.slice(0, 3).map((card, index) => (
-              <Card key={index} title={card.title} imageUrl={card.imageUrl} />
-            ))}
-          </div>
-        </div>
-
-        {/* Second row of cards */}
-        {cards.length > 3 && (
-          <div className="flex justify-center z-10">
-            {cards.slice(3, 5).map((card, index) => (
-              <Card key={index} title={card.title} imageUrl={card.imageUrl} />
-            ))}
-          </div>
-        )}
       </div>
+      
+      {/* Decorative Elements */}
+      <div className="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sky-500/10 to-transparent -translate-y-1/2 -z-10"></div>
     </section>
   );
 };
 
-export default Page;
+export default FeaturesSection;
+

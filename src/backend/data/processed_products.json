@@ -1,0 +1,142 @@
+[
+  {
+    "title": "iPhone 13",
+    "category": "Smartphones",
+    "imageUrl": "https://m.media-amazon.com/images/I/31IvNJZnmdL._AC_UL800_.jpg",
+    "rating": 3.9,
+    "reviewsCount": 7,
+    "platformPrices": {
+      "amazon": "₹199",
+      "daraz": "৳ 99,999",
+      "ebay": "$1,249.90"
+    },
+    "url": "https://www.amazon.in/Sounce-iPhone-Charging-Compatible-Devices/dp/B096MSW6CT/ref=sr_1_143?qid=1679133657&s=electronics&sr=1-143",
+    "sentiment": {
+      "positive": 85,
+      "neutral": 10,
+      "negative": 5,
+      "summary": "Mostly positive reviews for iPhone 13. Users love the build quality and performance.",
+      "pros": [
+        "Design",
+        "Battery Life",
+        "Performance"
+      ],
+      "cons": [
+        "Price",
+        "Limited Colors"
+      ]
+    }
+  },
+  {
+    "title": "iPhone 12",
+    "category": "Smartphones",
+    "imageUrl": "https://m.media-amazon.com/images/I/31IvNJZnmdL._AC_UL800_.jpg",
+    "rating": 3.9,
+    "reviewsCount": 7,
+    "platformPrices": {
+      "amazon": "₹199",
+      "daraz": "৳ 99,999",
+      "ebay": "$1,049.97"
+    },
+    "url": "https://www.amazon.in/Sounce-iPhone-Charging-Compatible-Devices/dp/B096MSW6CT/ref=sr_1_143?qid=1679133657&s=electronics&sr=1-143",
+    "sentiment": {
+      "positive": 85,
+      "neutral": 10,
+      "negative": 5,
+      "summary": "Mostly positive reviews for iPhone 12. Users love the build quality and performance.",
+      "pros": [
+        "Design",
+        "Battery Life",
+        "Performance"
+      ],
+      "cons": [
+        "Price",
+        "Limited Colors"
+      ]
+    }
+  },
+  {
+    "title": "iPhone 14",
+    "category": "Smartphones",
+    "imageUrl": "https://m.media-amazon.com/images/I/61FTQK5HI4L._AC_UL800_.jpg",
+    "rating": 4.6,
+    "reviewsCount": 28,
+    "platformPrices": {
+      "amazon": "₹1,199",
+      "daraz": "৳ 199,543",
+      "ebay": "$19.99"
+    },
+    "url": "https://www.amazon.in/Spigen-Tempered-Screen-Protector-iPhone/dp/B095RTJH1M/ref=sr_1_519?qid=1679133681&s=electronics&sr=1-519",
+    "sentiment": {
+      "positive": 85,
+      "neutral": 10,
+      "negative": 5,
+      "summary": "Mostly positive reviews for iPhone 14. Users love the build quality and performance.",
+      "pros": [
+        "Design",
+        "Battery Life",
+        "Performance"
+      ],
+      "cons": [
+        "Price",
+        "Limited Colors"
+      ]
+    }
+  },
+  {
+    "title": "Samsung Galaxy S21",
+    "category": "Smartphones",
+    "imageUrl": "https://m.media-amazon.com/images/I/71q+0qZUPlL._AC_UL800_.jpg",
+    "rating": 4,
+    "reviewsCount": 9,
+    "platformPrices": {
+      "amazon": "₹299",
+      "daraz": "৳ 86,699",
+      "ebay": "$774.12"
+    },
+    "url": "https://www.amazon.in/Compatible-S21-FE-5G-Installation/dp/B0B117VZX6/ref=sr_1_773?qid=1679133697&s=electronics&sr=1-773",
+    "sentiment": {
+      "positive": 85,
+      "neutral": 10,
+      "negative": 5,
+      "summary": "Mostly positive reviews for Samsung Galaxy S21. Users love the build quality and performance.",
+      "pros": [
+        "Design",
+        "Battery Life",
+        "Performance"
+      ],
+      "cons": [
+        "Price",
+        "Limited Colors"
+      ]
+    }
+  },
+  {
+    "title": "Redmi 10",
+    "category": "Smartphones",
+    "imageUrl": "https://m.media-amazon.com/images/I/81eM15lVcJL._AC_UL800_.jpg",
+    "rating": 4,
+    "reviewsCount": 965,
+    "platformPrices": {
+      "amazon": "₹10,999",
+      "daraz": "৳ 16,161",
+      "ebay": "$364.68"
+    },
+    "url": "https://www.amazon.in/Redmi-Power-Black-128GB-Storage/dp/B09Y64H8VS/ref=sr_1_4?qid=1679133649&s=electronics&sr=1-4",
+    "sentiment": {
+      "positive": 85,
+      "neutral": 10,
+      "negative": 5,
+      "summary": "Mostly positive reviews for Redmi 10. Users love the build quality and performance.",
+      "pros": [
+        "Design",
+        "Battery Life",
+        "Performance"
+      ],
+      "cons": [
+        "Price",
+        "Limited Colors"
+      ]
+    }
+  }
+]

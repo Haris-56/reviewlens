@@ -1,7 +1,8 @@
 {
-  "name": "shop-sentix",
-  "version": "0.1.0",
+  "name": "reviewlens",
+  "version": "1.0.0",
   "private": true,
+  "proxy": "http://localhost:8000",
   "dependencies": {
     "@emotion/react": "^11.11.1",
     "@emotion/styled": "^11.11.0",
@@ -18,13 +19,17 @@
     "buffer-crc32": "^1.0.0",
     "chart.js": "^4.4.1",
     "cheerio": "^1.0.0-rc.12",
+    "concurrently": "^8.2.2",
     "cors": "^2.8.5",
+    "csv-parser": "^3.2.0",
+    "dotenv": "^16.3.1",
     "express": "^4.18.2",
     "fs": "^0.0.1-security",
     "googleapis": "^134.0.0",
     "mongo": "^0.1.0",
     "mongodb": "^6.3.0",
     "mongoose": "^8.1.2",
+    "node-fetch": "^2.7.0",
     "nodemailer": "^6.9.9",
     "nodemon": "^3.0.2",
     "postcss": "^8.4.32",
@@ -40,7 +45,9 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "client": "react-scripts start",
+    "server": "nodemon src/backend/server.js",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

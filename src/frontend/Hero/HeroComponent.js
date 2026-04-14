@@ -1,28 +1,26 @@
-import React from 'react';
-import Navbar from './HomeNavbar';
+import React, { useEffect } from 'react';
+import Navbar from '../Navbar/navbar';
+
 import Section1 from './Section1';
-import Section2 from './Section2';
 import Section3 from './Section3';
 import Section4 from './Section4';
-import Section5 from './Section5';
-import Section6 from './Section6';
 import Footer from './Footer';
-import {useEffect} from 'react'
 
 export default function Hero() {
   useEffect(() => {
-    document.title = "ShopSentix"
+    document.title = "ReviewLens | AI-Powered Shopping Insights";
   }, []);
+
   return (
-    <>
+    <div className="bg-primary text-white selection:bg-sky-500/30">
       <Navbar />
-      <Section1 />
-      <Section2 />
-      <Section3 />
-      <Section4 />
-      <Section5 />
-      <Section6 />
+      <main>
+        <Section1 />
+        <Section3 />
+        <Section4 />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }
+

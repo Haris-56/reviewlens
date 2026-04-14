@@ -1,78 +1,47 @@
-# Getting Started with Create React App
+# ReviewLens | AI-Powered Shopping Insights 🚀
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+ReviewLens is a premium product comparison platform tailored for the Pakistani market. It intelligently aggregates and analyzes data from Amazon, eBay, and Daraz to provide real-time price comparisons and AI-driven sentiment insights.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 🌐 Hosting Recommendations
 
-### `npm start`
+If you are looking to host this project for complete free or at minimum cost, here are the best options:
 
-Runs the app in the development mode.
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 1. Completely Free Path (Best for Projects/MVPs)
+*   **Frontend (React)**: [**Vercel**](https://vercel.com/) or [**Netlify**](https://www.netlify.com/). Both offer world-class free tiers for hobbyists. Simply connect your GitHub repository, and it will auto-deploy.
+*   **Backend (Node.js)**: [**Render**](https://render.com/) (Free Tier). Render offers a free tier for web services. *Note: Free instances spin down after inactivity, so the first request might take ~30 seconds.*
+*   **Database (MongoDB)**: [**MongoDB Atlas**](https://www.mongodb.com/products/platform/atlas-free-tier). The M0 free tier provides 512MB of storage, which is perfectly aligned with your project limits.
 
-The page will reload when you make changes.
-You may also see any lint errors in the console.
+### 2. Affordable / Professional Path (Low Monthly Cost)
+*   **All-in-One Service**: [**Railway**](https://railway.app/). Extremely easy to use. You pay only for what you use (usually < $5/month for small apps). It hosts your backend, frontend, and can even host a database in one place.
+*   **VPS**: [**DigitalOcean Droplet**](https://www.digitalocean.com/) ($4-$6/month). Best if you want full control over your server.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Tech Stack
+- **Frontend**: React.js, Tailwind CSS, Lucide Icons.
+- **Backend**: Node.js, Express.js.
+- **Database**: MongoDB (Mongoose).
+- **AI Engine**: Google Gemini 1.5 Flash / OpenAI GPT-3.5.
+- **Email**: Nodemailer (Gmail SMTP).
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🚀 Deployment Checklist
+1. **Environment Variables**: Ensure you set the following in your hosting provider's "Environment Variables" section:
+   - `MONGODB_URI`: Your MongoDB connection string.
+   - `GEMINI_API_KEY`: For AI Chat logic.
+   - `EMAIL_USER` & `EMAIL_PASS`: For OTP verification.
+   - `PORT`: Set to `8000` (or as required by provider).
+2. **Proxy Setting**: Ensure the React `package.json` proxy points to your production backend URL or use absolute URLs in `fetch` calls.
 
-The build is minified and the filenames include the hashes.
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📦 How to Run Locally
+1. Clone the repository.
+2. Run `npm install` in the root.
+3. Create a `.env` file with your credentials.
+4. Run `npm start` to launch both server and client.
 
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-
->>>>>>> initial-frontend
->>>>>>>
->>>>>>
->>>>>
->>>>
->>>
->>
+Developed with ❤️ for Advanced Shopping Intelligence.

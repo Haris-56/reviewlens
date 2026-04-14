@@ -1,118 +1,82 @@
 import React from 'react';
-import Logo from '../Resources/logo3bgremoved.png';
+import { FiSearch, FiGithub, FiTwitter, FiInstagram } from 'react-icons/fi';
 
-const Footer = ({
-  companyName,
-  companyDescription,
-  categories,
-  socialLinks,
-  copyrightYear,
-}) => {
+const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="text-gray-400 bg-neutral-700 body-font">
-      <div className="container px-5 py-24 mx-auto flex md:items-center lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
-        <div className="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
-          <a className="flex title-font font-medium items-center md:justify-start justify-center text-white">
-          <img
-            src={Logo}
-            alt="ShopSentix Logo"
-            className="max-w-[80px] max-h-[80px] mb-4 mx-auto"
-          />
-            <span className="ml-3 text-xl">{companyName}</span>
-          </a>
-          <p className="mt-2 text-sm text-gray-500">{companyDescription}</p>
-        </div>
-        <div className="flex-grow flex flex-wrap md:pl-20 -mb-10 md:mt-0 mt-10 md:text-left text-center">
-          {categories.map((category, index) => (
-            <div key={index} className="lg:w-1/4 md:w-1/2 w-full px-4">
-              <h2 className="title-font font-medium text-white tracking-widest text-sm mb-3">
-                {category.title}
-              </h2>
-              <nav className="list-none mb-10">
-                {category.links.map((link, linkIndex) => (
-                  <li key={linkIndex}>
-                    <a className="text-gray-400 hover:text-white">{link}</a>
-                  </li>
-                ))}
-              </nav>
+    <footer className="bg-black pt-24 pb-12 border-t border-white/5 overflow-hidden relative">
+      <div className="container px-6 mx-auto relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+          {/* Brand Info */}
+          <div className="col-span-1 md:col-span-1">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-8 h-8 bg-sky-500 rounded-lg flex items-center justify-center">
+                <FiSearch className="text-white text-lg" />
+              </div>
+              <span className="text-xl font-bold font-outfit text-white">ReviewLens</span>
             </div>
-          ))}
+            <p className="text-text-secondary text-sm leading-relaxed mb-8">
+              AI-powered shopping insights platform that helps you compare prices, 
+              analyze reviews, and make confident purchasing decisions across multiple e-commerce platforms.
+            </p>
+            <div className="flex gap-4">
+              <button className="w-10 h-10 glass rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all">
+                <FiGithub />
+              </button>
+              <button className="w-10 h-10 glass rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all">
+                <FiTwitter />
+              </button>
+              <button className="w-10 h-10 glass rounded-lg flex items-center justify-center text-white/60 hover:text-white hover:bg-white/5 transition-all">
+                <FiInstagram />
+              </button>
+            </div>
+          </div>
+
+          {/* Platform Links */}
+          <div>
+            <h4 className="text-white font-bold font-outfit mb-6">Platform</h4>
+            <ul className="space-y-4">
+              <li><a href="/dashboard" className="text-sm text-text-secondary hover:text-sky-400 transition-colors">Dashboard</a></li>
+              <li><a href="#" className="text-sm text-text-secondary hover:text-sky-400 transition-colors">AI Assistant</a></li>
+              <li><a href="#" className="text-sm text-text-secondary hover:text-sky-400 transition-colors">Price Tracking</a></li>
+              <li><a href="#" className="text-sm text-text-secondary hover:text-sky-400 transition-colors">Sentiment Analysis</a></li>
+            </ul>
+          </div>
+
+          {/* Team Links */}
+          <div>
+            <h4 className="text-white font-bold font-outfit mb-6">Team</h4>
+            <ul className="space-y-4 text-sm text-text-secondary">
+              <li>M Ahmad Rasheed</li>
+              <li>M Ashar</li>
+              <li>Hanzla Yousaf</li>
+              <li className="pt-2 text-xs opacity-50">Final Year Project 2025</li>
+            </ul>
+          </div>
+
+          {/* Newsletter/Contact placeholder */}
+          <div>
+             <h4 className="text-white font-bold font-outfit mb-6">Development</h4>
+             <p className="text-sm text-text-secondary leading-relaxed">
+               Built with React, Tailwind CSS & AI.
+               FAST National University, CFD Campus.
+             </p>
+          </div>
         </div>
-      </div>
-      <div className="bg-neutral-600 bg-opacity-75">
-        <div className="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
-          <p className="text-gray-400 text-sm text-center sm:text-left">
-            {`© ${copyrightYear} ${companyName} —`}
-            <a
-              href={socialLinks.twitter}
-              rel="noopener noreferrer"
-              className="text-gray-500 ml-1"
-              target="_blank"
-            >
-              Pvt. Ltd.
-            </a>
+
+        <div className="pt-8 border-t border-white/5 text-center">
+          <p className="text-xs text-text-secondary">
+            © {currentYear} Review Lens. Built with React, Tailwind CSS & AI.
           </p>
-          <span className="inline-flex sm:ml-auto sm:mt-0 mt-2 justify-center sm:justify-start">
-            <a
-              href={socialLinks.twitter}
-              className="text-gray-400"
-              target="_blank"
-            >
-              <svg
-                fill="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-              >
-                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
-              </svg>
-            </a>
-            {/* Add similar links for other social media platforms */}
-          </span>
         </div>
       </div>
+      
+      {/* Background Decor */}
+      <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-sky-500/5 rounded-full blur-[80px]"></div>
     </footer>
   );
 };
 
-const App = () => {
-  const footerContent = {
-    companyName: 'ShopSentix',
-    companyDescription: 'FAST National Nuces CFD Campus',
-    categories: [
-      {
-        title: 'Developers',
-        links: ['Muhammad Ibrahim', 'Saim Malik', 'Hammad Ahmed'],
-      },
-      {
-        title: 'Contact Info',
-        links: [
-          'f201058@cfd.nu.edu.pk',
-          'f200404@cfd.nu.edu.pk',
-          'f200394@cfd.nu.edu.pk',
-        ],
-      },
-      {
-        title: 'Socials',
-        links: ['FaceBook', 'Instagram', 'Twitter'],
-      },
-      // Add more categories as needed
-    ],
-    socialLinks: {
-      twitter: 'https://twitter.com/',
-      // Add other social media links as needed
-    },
-    copyrightYear: new Date().getFullYear(), // Get the current year dynamically
-  };
+export default Footer;
 
-  return (
-    <div>
-      {/* ... (other components) */}
-      <Footer {...footerContent} />
-    </div>
-  );
-};
-
-export default App;
