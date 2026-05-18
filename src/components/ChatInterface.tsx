@@ -4,29 +4,22 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Bot, Loader2, Send, Sparkles, User } from "lucide-react";
-
-interface Message {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-  timestamp: Date;
-}
+import { chatbotApi, type ChatMessage } from "@/lib/chatbotApi";
+import { useAuth } from "@/context/AuthContext";
+import ProductCard from "@/components/ProductCard";
+import ProductDetailModal from "@/components/ProductDetailModal";
+import type { Product } from "@/data/mockData";
 
 interface ChatInterfaceProps {
   fullPage?: boolean;
 }
 
 const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "1",
-      role: "assistant",
-      content: "Hello! I can help you discover products, compare prices, and understand review sentiment across multiple e-commerce platforms. What are you shopping for today?",
-      timestamp: new Date(),
-    },
-  ]);
+  const { isAuthenticated } = useAuth();
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -37,40 +30,70 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
     scrollToBottom();
   }, [messages]);
 
-  const mockResponses = [
-    "Based on the available products, I found 3 highly-rated laptops under PKR 150,000 with strong review sentiment. The ASUS VivoBook 15 is the best value option with 92% positive sentiment.",
-    "I analyzed 2,847 reviews for the MacBook Pro M3. Sentiment is mostly positive at 85%, with users praising performance and battery life. The main concern is the premium price.",
-    "For wireless headphones, the Sony WH-1000XM5 is a strong recommendation. It is listed at PKR 29,990 with 78% positive reviews and consistent praise for noise cancellation.",
-    "Price drop detected: Samsung Galaxy S24 Ultra is down 15% on Amazon. Current price is PKR 184,999, which is the lowest point in the recent price history shown.",
-    "For smartphones, Galaxy S24 is strongest for camera quality, iPhone 15 is strongest for battery consistency, and Pixel 8 offers strong value for AI features.",
-  ];
-
-  const handleSend = async () => {
-    if (!input.trim()) return;
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: input,
-      timestamp: new Date(),
+  useEffect(() => {
+    const loadHistory = async () => {
+      if (!isAuthenticated) return;
+      try {
+        const response = await chatbotApi.getHistory();
+        if (response.history && response.history.length > 0) {
+          setMessages(response.history);
+        } else {
+          setMessages([
+            {
+              _id: "default-msg",
+              role: "assistant",
+              content: "Hello! I can help you discover products, compare prices, and understand review sentiment across multiple e-commerce platforms. What are you shopping for today?",
+              createdAt: new Date().toISOString(),
+              products: [],
+            },
+          ]);
+        }
+      } catch (err) {
+        console.warn("Failed to load chat history:", err);
+      }
     };
 
-    setMessages((prev) => [...prev, userMessage]);
+    loadHistory();
+  }, [isAuthenticated]);
+
+  const handleSend = async () => {
+    if (!input.trim() || isLoading) return;
+
+    const userText = input;
     setInput("");
+
+    const tempUserMessage: ChatMessage = {
+      _id: Date.now().toString(),
+      role: "user",
+      content: userText,
+      createdAt: new Date().toISOString(),
+      products: [],
+    };
+
+    setMessages((prev) => [...prev, tempUserMessage]);
     setIsLoading(true);
 
-    // Simulate AI response
-    setTimeout(() => {
-      const randomResponse = mockResponses[Math.floor(Math.random() * mockResponses.length)];
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: randomResponse,
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, assistantMessage]);
+    try {
+      const response = await chatbotApi.sendMessage(userText);
+      setMessages((prev) => {
+        const filtered = prev.filter((m) => m._id !== tempUserMessage._id);
+        return [...filtered, tempUserMessage, response.message];
+      });
+    } catch (err) {
+      console.error("Chat error:", err);
+      setMessages((prev) => [
+        ...prev,
+        {
+          _id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: "Sorry, I encountered an issue communicating with the AI. Please make sure the server is running.",
+          createdAt: new Date().toISOString(),
+          products: [],
+        },
+      ]);
+    } finally {
       setIsLoading(false);
-    }, 1500);
+    }
   };
 
   const suggestedQueries = [
@@ -80,9 +103,7 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
     "Price trends for MacBook Pro",
   ];
 
-  const containerClass = fullPage 
-    ? "h-[calc(100vh-120px)]" 
-    : "h-[500px]";
+  const containerClass = fullPage ? "h-[calc(100vh-120px)]" : "h-[500px]";
 
   return (
     <Card variant="default" className={`flex flex-col overflow-hidden ${containerClass}`}>
@@ -93,7 +114,7 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
           </div>
           <div>
             <CardTitle className="text-lg">AI Shopping Assistant</CardTitle>
-            <p className="text-xs text-muted-foreground">Powered by NLP & Sentiment Analysis</p>
+            <p className="text-xs text-muted-foreground">Powered by Gemini AI & Sentiment Analysis</p>
           </div>
           <Badge variant="success" className="ml-auto">Online</Badge>
         </div>
@@ -102,7 +123,7 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
       <CardContent className="flex-1 space-y-4 overflow-y-auto bg-muted/30 p-4">
         {messages.map((message) => (
           <div
-            key={message.id}
+            key={message._id}
             className={`flex gap-3 ${message.role === "user" ? "flex-row-reverse" : ""}`}
           >
             <div
@@ -116,17 +137,30 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
                 <Sparkles className="w-4 h-4" />
               )}
             </div>
-            <div
-              className={`max-w-[80%] rounded-2xl px-4 py-3 ${
-                message.role === "user"
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border bg-white shadow-sm"
-              }`}
-            >
-              <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
-              <span className="text-xs opacity-60 mt-2 block">
-                {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-              </span>
+            
+            <div className={`flex flex-col gap-2 ${message.role === "user" ? "items-end" : "items-start"} max-w-[80%]`}>
+              <div
+                className={`rounded-2xl px-4 py-3 ${
+                  message.role === "user"
+                    ? "bg-primary text-primary-foreground"
+                    : "border border-border bg-white shadow-sm"
+                }`}
+              >
+                <p className="text-sm leading-relaxed whitespace-pre-wrap">{message.content}</p>
+                <span className="text-xs opacity-60 mt-2 block">
+                  {new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                </span>
+              </div>
+              
+              {message.products && message.products.length > 0 && (
+                <div className="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 w-full">
+                  {message.products.map((product) => (
+                    <div key={product.id} className="w-64 max-w-full flex-shrink-0">
+                      <ProductCard product={product} onClick={() => setSelectedProduct(product)} />
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -139,7 +173,7 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
             <div className="rounded-2xl border border-border bg-white px-4 py-3 shadow-sm">
               <div className="flex items-center gap-2">
                 <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                <span className="text-sm text-muted-foreground">Analyzing...</span>
+                <span className="text-sm text-muted-foreground">Thinking...</span>
               </div>
             </div>
           </div>
@@ -148,7 +182,7 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
         <div ref={messagesEndRef} />
       </CardContent>
 
-      {messages.length === 1 && (
+      {messages.length <= 1 && !isLoading && (
         <div className="bg-white px-4 pb-4">
           <p className="text-xs text-muted-foreground mb-2">Try asking:</p>
           <div className="flex flex-wrap gap-2">
@@ -186,6 +220,13 @@ const ChatInterface = ({ fullPage = false }: ChatInterfaceProps) => {
           </Button>
         </form>
       </div>
+
+      {selectedProduct && (
+        <ProductDetailModal
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+        />
+      )}
     </Card>
   );
 };
